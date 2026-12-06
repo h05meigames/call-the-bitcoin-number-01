@@ -32,3 +32,6 @@ if (written !== line) {
 if (written.includes("\n")) {
   throw new Error("entry.txt must be exactly one line");
 }
+if (Buffer.byteLength(written, "utf8") !== Buffer.byteLength(line, "utf8")) {
+  throw new Error("entry.txt byte length differs from the validated line");
+}
