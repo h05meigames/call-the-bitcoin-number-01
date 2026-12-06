@@ -1,0 +1,1 @@
+{"description":"One original Bitcoin price call for 00:00 UTC on 8 December 2026 for the make.fun bounty u-clever-harbor-75-call-the-bitcoin-number-858dd2c2","license":"MIT","name":"call-the-bitcoin-number-01","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
