@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // One original call: a definite Bitcoin price for 00:00 UTC on 8 December
 // 2026, plus one sentence of reasoning. Grounded 6 Dec 2026 ~01:15 UTC:
@@ -21,3 +21,14 @@ if (codePoints < 1 || codePoints > 280) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
+
+// Verify what actually landed on disk, not just the string in memory:
+// the grader reads the file, so read it back and assert it is byte-for-byte
+// the validated line — one line, no trailing newline.
+const written = readFileSync("/output/entry.txt", "utf8");
+if (written !== line) {
+  throw new Error("entry.txt differs from the validated line");
+}
+if (written.includes("\n")) {
+  throw new Error("entry.txt must be exactly one line");
+}
